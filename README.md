@@ -1,6 +1,8 @@
 # Prime Agent Python
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
 
-**Pure Python refactor of [PrimeIntellect/prime-agent](https://github.com/PrimeIntellect-ai/prime-agent)** â€” a self-improving RLM (Recursive Language Model) agent framework built on a persistent IPython REPL and a SQLite-backed Continual Harness.
+
+**Pure Python refactor of [PrimeIntellect/prime-agent](https://github.com/PrimeIntellect-ai/prime-agent)** ¡ª a self-improving RLM (Recursive Language Model) agent framework built on a persistent IPython REPL and a SQLite-backed Continual Harness.
 
 ## Architecture
 
@@ -23,10 +25,10 @@ The LLM operates inside a persistent IPython REPL. It writes and executes Python
 
 ### Continual Harness
 Durable state store (SQLite) for:
-- **Memories** â€” verified facts learned during execution
-- **Skills** â€” reusable Python code blocks/workflows
-- **Prompt Notes** â€” persistent instructions appended to the system prompt
-- **Refinements** â€” log of `/refine` updates with rollback support
+- **Memories** ¡ª verified facts learned during execution
+- **Skills** ¡ª reusable Python code blocks/workflows
+- **Prompt Notes** ¡ª persistent instructions appended to the system prompt
+- **Refinements** ¡ª log of `/refine` updates with rollback support
 
 ### Sub-Agent Spawning
 `await rlm(task, name=...)` spawns a real child agent in an independent context, with its own IPython kernel and harness access. Children communicate back via `agent_message.send()`.
@@ -71,10 +73,10 @@ asyncio.run(main())
 
 ## Design Principles
 
-1. **Everything is programmatic** â€” the model's primary interface is a persistent Python REPL, not separate JSON tool calls.
-2. **State outlives turns** â€” harness state persists across sessions; auto-compaction preserves recent context.
-3. **Sub-agents are first-class** â€” `rlm()` is a native Python async call, not a REST API.
-4. **Self-improvement by design** â€” `/refine` analyzes trajectories and writes minimal, evidence-backed harness updates.
+1. **Everything is programmatic** ¡ª the model's primary interface is a persistent Python REPL, not separate JSON tool calls.
+2. **State outlives turns** ¡ª harness state persists across sessions; auto-compaction preserves recent context.
+3. **Sub-agents are first-class** ¡ª `rlm()` is a native Python async call, not a REST API.
+4. **Self-improvement by design** ¡ª `/refine` analyzes trajectories and writes minimal, evidence-backed harness updates.
 
 ## Comparison with TypeScript Original
 
